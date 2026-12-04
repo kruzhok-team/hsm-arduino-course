@@ -44,8 +44,8 @@ automatic devices made it easy to control complex production and made machines m
 ![Watt governor](images/watt_machine.png)
 
 The faster the shaft spins, the less steam has to be fed to the piston, and vice versa. As a
-result, the speed of the shaft settled at a certain value. You can think of this mechanical
-machine as "taking into account" the speed of the shaft, just as modern controllers rely on
+result, the speed of the shaft stabilized at a certain value. You can think of this mechanical
+machine as "taking the speed of the shaft into account", just as modern controllers rely on
 sensor readings when they make decisions.
 
 Most modern automated control systems are unthinkable without sensors. It is sensors that
@@ -59,7 +59,7 @@ this ability.
 Every object and process in the world has many facets and dimensions. For example, the sun
 gives light, heat, and ultraviolet radiation, it is linked to magnetic storms, and so on.
 However, for a smart lamp or a lighthouse to work automatically, a single parameter of the
-sun is enough—the *light level*. Relying on one particular characteristic of an object or
+sun is enough — the *light level*. Relying on one particular characteristic of an object or
 process while discarding all the other, insignificant parameters is called **modeling**.
 
 The figure shows an example of a state machine diagram of an automated greenhouse:
@@ -74,7 +74,7 @@ parameter (a strict choice between two options), and it becomes unclear how to m
 at what lux value should the program switch the time of day?
 
 Therefore, to switch correctly between the operating modes, we have to set a
-**threshold**—a value of the measured characteristic; when the value crosses it, the program
+**threshold** — a value of the measured characteristic; when the value crosses it, the program
 clearly decides what time of day it is.
 
 ![Light level graph and the threshold light level](images/threshold.png)
@@ -94,7 +94,7 @@ The figures show the symbol of a photoresistor in circuit diagrams and what it l
 ![What a photoresistor looks like](images/photo-resistor.png)
 
 With a photoresistor, we can take light level readings and process them in the control
-program in two ways—through an **analog** or a **digital** port.
+program in two ways — through an **analog** or a **digital** port.
 
 ### 5.3. Analog and digital input: the differences
 
@@ -108,9 +108,9 @@ and *analog*.
 
 ![Analog signal](images/signal-analog.svg)
 
-We already met the digital representation of a signal in the previous lesson—this is how
+We already met the digital representation of a signal in the previous lesson — this is how
 information is represented in a computer. An analog signal is usually connected with the
-real world—with some physical quantity, such as temperature, light level, or sound volume.
+real world — with some physical quantity, such as temperature, light level, or sound volume.
 
 Modern controllers can convert a measured analog signal into a digital value, but they do
 it with a certain precision, because any number in computer memory has to be stored as a
@@ -120,7 +120,7 @@ finite set of zeros and ones.
 |----|----|
 
 Therefore, before the program can work with the measured signal, the signal has to be
-digitized—turned into a sequence of numbers with a given *frequency* (how often we take
+digitized — turned into a sequence of numbers with a given *frequency* (how often we take
 "samples") and *precision* (how many levels we can "split" the signal value into).
 
 The Arduino controller supports this conversion. It is done through *analog ports*: the
@@ -143,15 +143,17 @@ port transmits the current value from the photoresistor. In the serial monitor
 
 ![Output window of the serial port](images/cybide-output-value.png)
 
+*Labels: Компилятор — Compiler; Скомпилировать — Compile; Статус: Готово — Status: Ready; Монитор порта — Serial monitor; Выбрать устройство — Select device; Автопрокрутка — Autoscroll; Очистить — Clear; Бод — Baud; Отключиться — Disconnect; Открыт монитор порта! — Serial monitor opened!*
+
 > **Question:** What do the numbers on the screen mean? What quantities do they stand for?
 
 As we have already discussed, the natural answer to this question is the light level. But
-what units is it measured in? It can hardly be the voltage on the wire, because the
+what units is it measured in? It is unlikely to be the voltage on the wire, because the
 photoresistor was supplied with 5 V, not hundreds of volts.
 
 We have already said above that the Arduino controller converts the measured voltage into
 arbitrary units in the range from 0 to 1023. So 0 corresponds to a voltage of 0 V, and 1023
-to a voltage of 5 V. This way we can find out the measured voltage—it gradually drops from
+to a voltage of 5 V. This way we can find out the measured voltage — it gradually drops from
 3 V to 1.6 V. But what does this tell us about the light level?
 
 We cannot answer this question without looking at how the sensor itself works. In our case,
@@ -165,7 +167,7 @@ quantity.
 A digital input has been a key element of every controller or processor since the
 architecture of the first computers invented by von Neumann. The input receives digital
 signals, 0 or 1, which are interpreted by the running program. A digital input can be
-connected to various devices—communication channels, storage devices or, as in our case,
+connected to various devices — communication channels, storage devices or, as in our case,
 sensors.
 
 An important difference between a digital input and an analog one is that it has preset
@@ -174,7 +176,7 @@ is interpreted as 1, while a voltage below the low level is taken as 0. A voltag
 not fall within the preset levels is considered an undefined value.
 
 Thus, when reading data from a digital input of the controller, the program can get only
-one of two values—`LOW` or `HIGH`—depending on the current level of the input signal.
+one of two values — `LOW` or `HIGH` — depending on the current level of the input signal.
 
 ![Signal level graph](images/sin-levels.png)
 
@@ -199,7 +201,7 @@ the physical architecture of the chip. For the Arduino Uno, the thresholds are a
 
 It is important to note that, whatever input is used, sensors need *calibration*. Simply
 put, this is a check of the device's accuracy: we link the digital measurements to reality
-to make sure that the instrument does not lie, and correct the error if there is one.
+to make sure that the instrument is accurate, and correct the error if there is one.
 
 To calibrate a photoresistor, you can compare different lighting, the voltage at the output
 of the sensor, and the numbers the program gets. For example, it is important to check how
@@ -217,7 +219,7 @@ state to state. This may be caused by **contact bounce**.
 
 #### What is bounce?
 
-> **Interactive:** Below is a fragment of a program for a chain of 4 LEDs that light up one
+> **Try it yourself:** Below is a fragment of a program for a chain of 4 LEDs that light up one
 > at a time in sequence when a limit switch is pressed. When this program runs, the LEDs
 > "skip": they light up in the wrong order.
 >
@@ -229,7 +231,7 @@ state to state. This may be caused by **contact bounce**.
 > ![Diagram of a chain of 4 LEDs](images/4leds-diagram.png)
 >
 > The program uses a *digital* input, as the switching conditions show. Remember that a
-> digital input has two levels—`HIGH` (1) and `LOW` (0)—and a change between them (a change
+> digital input has two levels — `HIGH` (1) and `LOW` (0) — and a change between them (a change
 > of the voltage level) switches the states. Since this is the only transition condition,
 > the fast switching of the states is caused precisely by the signal jumping between these
 > levels. This effect is called **bounce**.
@@ -242,7 +244,7 @@ illustrated like this:
 ![A signal and a signal with bounce](images/graphs-contacts.png)
 
 Besides watching bounce directly, there is also a special instrument that can catch voltage
-oscillations—an *oscilloscope*.
+oscillations — an *oscilloscope*.
 
 ![Bounce on the oscilloscope screen](images/oscillogram.png)
 
@@ -251,16 +253,16 @@ oscillations—an *oscilloscope*.
 On the graph, you can see a picket fence of chaotic pulses (the signal jumps up and down
 many times). This is exactly what causes the abrupt switching between states.
 
-Imagine what would happen if complex systems with many states—for example, a washing
-machine or a microwave—switched their states at random. This could lead to extremely
+Imagine what would happen if complex systems with many states — for example, a washing
+machine or a microwave — switched their states at random. This could lead to extremely
 dangerous situations. That is why it is important to *suppress* bounce.
 
 #### Ways to fight bounce
 
 In real systems, bounce is overcome by *hardware* or by *software*. The hardware way is to
 make components with much better contact quality and a lower chance of vibrations, and to
-use special electronic circuits with flip-flops. Software solutions get around bounce with
-special delays—they can be called a *software filter* against bounce. In the practical part
+use special electronic circuits with flip-flops. Software solutions suppress bounce with
+special delays — they can be called a *software filter* against bounce. In the practical part
 of our lesson, we will try to build such a filter.
 
 ## Practical part
@@ -283,14 +285,14 @@ The task for the practical part is as follows:
 > Then assemble the circuit on a breadboard with an Arduino microcontroller and test the
 > program.
 
-Before you start on the solution, you need to get to know two important components—the
+Before you start on the solution, you need to get to know two important components — the
 **limit switch** and the **shift register**.
 
 #### Limit switch
 
 Since bounce is quite a common problem, many manufacturers try to reduce it by changing the
-geometry, the materials, and the internal mechanics. So, to catch bounce "by the tail," we
-will use the simplest device—a *microswitch*, which is also called a *limit switch*.
+geometry, the materials, and the internal mechanics. So, to observe the bounce effect, we
+will use the simplest device — a *microswitch*, which is also called a *limit switch*.
 
 What a microswitch looks like outside and inside:
 
@@ -301,7 +303,7 @@ What a microswitch looks like outside and inside:
 Like a tactile button, a limit switch is an electromechanical device that closes and opens
 an electric circuit. Its special feature is an internal spring mechanism: when you press
 it, energy builds up, and then the spring instantly "snaps" the contacts into the new
-position. This design is very durable—microswitches withstand more than 1 million cycles,
+position. This design is very durable — microswitches withstand more than 1 million cycles,
 and heavy-duty models up to 10 million cycles.
 
 #### Shift register
@@ -309,7 +311,7 @@ and heavy-duty models up to 10 million cycles.
 When we worked with the traffic light, it was convenient to connect the LEDs to the Arduino
 directly. But this time, using four pins at once for a direct connection would not be
 sensible. To reduce the number of pins in use while keeping the required number of LEDs, we
-can use a special component—a *shift register*.
+can use a special component — a *shift register*.
 
 The functional diagram of the register and what it looks like:
 
@@ -339,7 +341,7 @@ The diagram shows the logic of the bitwise shift:
 
 ![Bitwise shift logic](images/shiftreg.png)
 
-The Cyberiada IDE editor has a separate Shift register component (*Сдвиговый регистр*)—this
+The Cyberiada IDE editor has a separate Shift register component (*Сдвиговый регистр*) — this
 is the one to use when you create the program.
 
 ![Choosing the bitwise shift component](images/cybide-shiftreg-element.png)
@@ -349,13 +351,13 @@ is the one to use when you create the program.
 To build the circuit, you will need the following components:
 
 - an Arduino Uno microcontroller;
-- a DM-03P microswitch (limit switch)—1 piece;
-- a CD4015BE shift register—1 piece;
-- a resistor of about 10 kΩ—1 piece;
-- resistors of about 220 Ω—4 pieces;
-- LEDs—4 pieces;
-- male-to-male jumper wires—20 pieces;
-- a breadboard—1 piece.
+- a DM-03P microswitch (limit switch) — 1 piece;
+- a CD4015BE shift register — 1 piece;
+- a resistor of about 10 kΩ — 1 piece;
+- resistors of about 220 Ω — 4 pieces;
+- LEDs — 4 pieces;
+- male-to-male jumper wires — 20 pieces;
+- a breadboard — 1 piece.
 
 To test and debug the program, assemble the following circuit on a breadboard:
 
@@ -377,10 +379,10 @@ our solution only after you have made your own attempt.
 Open the Cyberiada IDE editor and create a new file for the Arduino Uno platform. Add the
 necessary components to the program:
 
-- Timer (*Таймер*)—you will need two of them: a long one and a fast one (we recommend
+- Timer (*Таймер*) — you will need two of them: a long one and a fast one (we recommend
   giving each of them a label (*Подпись*) so that you can easily tell them apart in the
   program)
-- Digital input
+- Digital input (*Цифровой ввод*)
 - Serial port (*Последовательный порт*) with a baud rate of 9600
 - Calculator (integers) (*Калькулятор (целые числа)*), called `Bit field` (*Битовое поле*)
   further in the program
@@ -399,8 +401,8 @@ Initialize the sequence in the bit field:
 
 On entry to the `Initialization` state, add:
 
-- component `Bit field`—action `Set` (*Установить*)—value "1";
-- component `Init done`—action `Call` (*Вызов*).
+- component `Bit field` — action `Set` (*Установить*) — value "1";
+- component `Init done` — action `Call` (*Вызов*).
 
 On the `Call` event of the `Init done` component, a transition to the next state is made.
 
@@ -414,13 +416,13 @@ Create a state in which all the LEDs are turned off:
 
 On entry to the `Off` state, add:
 
-- component `Shift register`—action `Shift` (*Сдвиг*)—parameter "0";
-- component `Long timer` (*Долгий таймер*)—action `Start` (*Старт*)—interval (*Интервал*)
+- component `Shift register` — action `Shift` (*Сдвиг*) — parameter "0";
+- component `Long timer` (*Долгий таймер*) — action `Start` (*Старт*) — interval (*Интервал*)
   200 ms.
 
 On exit from the state, add:
 
-- component `Long timer`—action `Disable` (*Отключить*).
+- component `Long timer` — action `Disable` (*Отключить*).
 
 On the `Timeout` event (*Тайм-аут*) of the `Long timer` component, with a guard condition
 on the voltage level of the digital input (equal to 1), a transition to the `Filter on`
@@ -434,19 +436,19 @@ Create the first filter state:
 
 On entry to the `Filter on` state, add:
 
-- component `Long timer`—action `Start`—interval 100 ms;
-- component `Fast timer` (*Быстрый таймер*)—action `Start`—interval 2 ms.
+- component `Long timer` — action `Start` — interval 100 ms;
+- component `Fast timer` (*Быстрый таймер*) — action `Start` — interval 2 ms.
 
 On exit from the state, add:
 
-- component `Long timer`—action `Disable`;
-- component `Fast timer`—action `Disable`.
+- component `Long timer` — action `Disable`;
+- component `Fast timer` — action `Disable`.
 
 On the `Timeout` event of the `Fast timer` component, with a guard on the voltage level of
 the digital input (equal to zero), a transition back to the `Off` state is made.
 
 On the `Timeout` event of the `Long timer` component, a transition to the next state, `On`,
-is made. In fact, in this state the `Fast timer` is used to watch for the release of the
+is made. Here the `Fast timer` watches for the release of the
 button: every 2 ms it checks whether the contacts have come apart. If they have, the
 program returns to the `Off` state.
 
@@ -462,11 +464,17 @@ Controlling the shift register:
 
 ![Adding the shift action](images/cybide-shiftreg-add-action-2.png)
 
+*Labels: Выберите действие — Choose action; Сдвиговый регистр — Shift register; Сдвиг — Shift; Параметры — Parameters; Байт — Byte; Битовое поле — Bit field; Результат — Result; Закрыть — Close; Сохранить — Save.*
+
 Shifting the value of the bit field:
 
 ![Adding an action for the bit field](images/cybide-bitshift-add-action.png)
 
+*Labels: Выберите действие — Choose action; Битовое поле — Bit field; Битовый сдвиг влево — Bitwise shift left; Параметры — Parameters; Сдвиг — Shift; Закрыть — Close; Сохранить — Save.*
+
 ![Adding a guard condition on the transition](images/cybide-bitshift-guard.png)
+
+*Labels: Редактор события: — Event editor:; Когда — When; Битовое поле сдвинут — Bit field shifted; Вызов — Call; Если — If; Убрать условие — Remove condition; Битовое поле — Bit field; Результат — Result; Делай — Do; Битовое поле.Установить(1) — Bit field.Set(1); Закрыть — Close; Сохранить — Save.*
 
 The state at this point:
 
@@ -474,13 +482,13 @@ The state at this point:
 
 On entry to the `On` state, add:
 
-- component `Long timer`—action `Start`—interval 200 ms;
-- component `Shift register`—action `Shift`—the parameter comes from the `Bit field`
-  component, attribute `Result` (*Результат*)—we pass the current bit sequence to the shift
+- component `Long timer` — action `Start` — interval 200 ms;
+- component `Shift register` — action `Shift` — the parameter comes from the `Bit field`
+  component, attribute `Result` (*Результат*) — we pass the current bit sequence to the shift
   register to light the corresponding LED;
-- component `Bit field`—action `Bitwise shift left` (*Битовый сдвиг влево*)—parameter
-  "1"—we move on to the next LED;
-- component `Bit field shifted`—action `Call` (*Вызвать*).
+- component `Bit field` — action `Bitwise shift left` (*Битовый сдвиг влево*) — parameter
+  "1" — we move on to the next LED;
+- component `Bit field shifted` — action `Call` (*Вызвать*).
 
 On the internal event `Call` of the `Bit field shifted` component, a guard condition with
 the `Bit field` component, the `Result` attribute, and the parameter `>= 0b10000` is
@@ -501,13 +509,13 @@ Create the second filter state:
 
 On entry to the `Filter off` state, add:
 
-- component `Long timer`—action `Start`—interval 100 ms;
-- component `Fast timer`—action `Start`—interval 2 ms.
+- component `Long timer` — action `Start` — interval 100 ms;
+- component `Fast timer` — action `Start` — interval 2 ms.
 
 On exit from the state, add:
 
-- component `Long timer`—action `Disable`;
-- component `Fast timer`—action `Disable`.
+- component `Long timer` — action `Disable`;
+- component `Fast timer` — action `Disable`.
 
 On the `Timeout` event of the `Fast timer` component, with a guard on the voltage level of
 the digital input (equal to one), a transition back to the `On` state is made.
@@ -537,17 +545,21 @@ Adding the action that writes to the serial port:
 
 ![Writing to the serial port](images/cybide-shiftreg-add-log-action.png)
 
+*Labels: Редактор события: — Event editor:; Когда — When; Цифровой ввод — Digital input; Изменение — Change; Если — If; Добавить условие — Add condition; Делай — Do; QHsmSerial.Вывод с переносом(...) — QHsmSerial.Print with newline(...); Закрыть — Close; Сохранить — Save.*
+
 The parameter of the write action that prints the variable:
 
 ![Printing the value of the variable to the port](images/cybide-shiftreg-serial-param.png)
 
+*Labels: Выберите действие — Choose action; Вывод с переносом — Print with newline; Параметры — Parameters; Данные — Data; Цифровой ввод — Digital input; Напряжение — Voltage; Закрыть — Close; Сохранить — Save.*
+
 In the parent state `Switching with filter`, on the `Change` event (*Изменение*) of the
 `Digital input` component, add:
 
-- component `Serial port`—action `Print with newline` (*Вывод с переносом*)—parameter
+- component `Serial port` — action `Print with newline` (*Вывод с переносом*) — parameter
   `Voltage` from the `Digital input` component.
 
-We need this variable update to print the current voltage to the serial monitor.
+This update is used to print the current voltage to the serial monitor.
 
 ##### Final result
 
@@ -562,8 +574,7 @@ match the physical reality with a digital program, you learned the differences b
 analog and digital input and worked with a photoresistor, a limit switch, and a shift
 register.
 
-Ahead of us is a dive into two other languages that can also be used to program
-microcontrollers—C and C++.
+Next, we will turn to two other languages that can also be used to program microcontrollers — C and C++.
 
 ## Additional materials
 

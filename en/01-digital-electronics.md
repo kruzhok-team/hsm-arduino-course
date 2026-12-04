@@ -11,8 +11,7 @@ programming, controlling such devices is much easier than it may seem.
 
 ## Theoretical part
 
-If you want to get acquainted with controller programming and take the lessons online, you
-can study only the theoretical part of the lesson.
+If you want to get familiar with controller programming and complete the lessons online, you can study only the theoretical part of the lesson.
 
 ### 1.1. The invisible helper
 
@@ -53,8 +52,7 @@ tens of tons, and the punched cards for calculations were changed by hand by typ
 
 Today, powerful laptops weigh about two kilograms, are easy to carry, and run on battery
 for more than ten hours. These changes became possible because components became many
-times smaller—for example, modern transistors are smaller than a human erythrocyte (red
-blood cell).
+times smaller. For example, modern transistors are smaller than a human erythrocyte (red blood cell).
 
 ![A personal computer—a laptop](images/notebook.png)
 
@@ -95,8 +93,7 @@ a breadboard. The figure shows a simple electrical circuit:
 
 ![Electrical circuit with an LED](images/circuit-led.png)
 
-In the circuit, the LED is connected to a power source (a 9 V "Krona" battery, the
-Russian name of the PP3 type) through a button and a resistor (1 kΩ), which is needed to
+In the circuit, the LED is connected to a power source (a 9 V Krona battery (the Russian name for the PP3 type)) through a button and a resistor (1 kΩ), which is needed to
 limit the current flowing through the LED. When the button is pressed, the circuit closes,
 current flows through it, and the LED lights up.
 
@@ -123,10 +120,9 @@ and easy to connect to a breadboard to assemble simple circuits without solderin
 In this lesson, we will build electronic circuits on a breadboard connected to an Arduino
 controller and study the programming of electronic systems.
 
-For the microcontroller to really control our system, we have to give it instructions in a
-special machine language. Such languages do not allow double meanings, so the system knows
-exactly what work to do. Fortunately, modern programmers do not need to learn the
-computer's machine language—it is enough to use a programming language that is compiled
+For the microcontroller to really *control* our system, we have to give it instructions in a
+special machine language. Such languages leave no room for ambiguity, so the system knows exactly what to do. Fortunately, modern programmers do not need to learn the
+computer's machine language — it is enough to use a programming language that is compiled
 into an executable file or firmware containing the executable program in machine code.
 
 In the next section, we will learn more about programming languages.
@@ -164,16 +160,11 @@ Let's draw a sketch for our task that answers these questions:
 
 ![LED modes](images/led.jpg)
 
-*Labels: ВЫКЛ — Off; ВКЛ — On; 1с — 1 s.*
-
 The LED works in two modes—when it is off and when it is on, and it switches between them
 once a second. Now we need to turn this sketch into a stricter diagram, which is drawn
 according to certain rules:
 
 ![Two LED states](images/led-states.jpg)
-
-*Labels: ВЫКЛ — Off; ВКЛ — On; entry / выключить светодиод — entry / turn the LED off;
-entry / включить светодиод — entry / turn the LED on.*
 
 Operating modes are shown as rectangles with rounded corners, and the commands inside are
 written in the format `entry/` (on entry) and `turn the LED off/on`.
@@ -186,10 +177,7 @@ of the LED! In state machine diagrams, events are placed on the arrows. We have 
 an entry marker (the so-called initial pseudostate) to the diagram—a filled circle whose
 arrow shows which mode the device starts in.
 
-![A simple state machine diagram drawn by hand](images/simple-led.jpg)
 
-*Labels: ВЫКЛ — Off; ВКЛ — On; entry / выключить светодиод — entry / turn the LED off;
-entry / включить светодиод — entry / turn the LED on; 1с — 1 s.*
 
 ![A simple state machine diagram](diagrams/1/simple-diod.svg)
 
@@ -395,4 +383,4 @@ develop our own programs as state machine diagrams.
 - The module ["From programming to
   cyber-physics"](https://tutor.lektorium.tv/programmirovanie-avtonomnyh-sistem/ot-programmirovaniya-v-igre)
   of the online course "Programming autonomous systems using the game 'Berloga: Apiary
-  Defence'" (in Russian)
+  Defense'" (in Russian)

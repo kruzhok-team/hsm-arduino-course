@@ -61,7 +61,7 @@ ped_light(RED)
       </data>
     </node>
     <node id="n2">
-      <data key="dName">Pedestrian may walk</data>
+      <data key="dName">Pedestrian may cross</data>
       <data key="dData">entry/
 car_light(RED)
 ped_light(GRN)

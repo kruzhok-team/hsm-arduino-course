@@ -13,7 +13,7 @@ Arduino controller.
 
 To dive into how the Arduino controller works and to learn the basics of C++, the theoretical
 part of the lesson alone is enough. We also recommend doing the practical exercises using free
-software—the GNU/Linux operating system and the GNU compilers on the command line.
+software — the GNU/Linux operating system and the GNU compilers on the command line.
 
 ### 6.1. What is inside a microcontroller
 
@@ -26,7 +26,7 @@ the same architecture as any modern computer:
 At the heart of any controller is a bus that carries digital control signals. The bus
 connects:
 
-1.  the main digital automaton—the **processor** (CPU, *central processing unit*), which
+1.  the main digital automaton — the **processor** (CPU, *central processing unit*), which
     executes the program;
 2.  **memory**; controllers often use the so-called *Harvard architecture*, in which the
     memory for the loaded program (code) and the memory for working data (variables) are
@@ -47,21 +47,21 @@ memory and the RAM are connected to the processor separately.
 The ATmega328P controller has the following parameters that matter to an engineer or a
 programmer:
 
-- **processor word size**—8 bits, i.e. the processor operates on 8-bit numbers (registers,
+- **processor word size** — 8 bits, i.e. the processor operates on 8-bit numbers (registers,
   arithmetic operations), while AVR instructions are 16 bits long (some are 32 bits);
-- **clock frequency**—up to 20 MHz (16 MHz on the Arduino Uno board), that is, up to *20
+- **clock frequency** — up to 20 MHz (16 MHz on the Arduino Uno board), that is, up to *20
   million* operations per second;
-- **RAM size**—2 KB (2,048 bytes); that is how few memory cells are available to a running
+- **RAM size** — 2 KB (2,048 bytes); that is how few memory cells are available to a running
   program (for its variables, etc.);
-- **flash memory size**—32 KB (32,768 bytes); there is much more of this memory, and it
+- **flash memory size** — 32 KB (32,768 bytes); there is much more of this memory, and it
   stores the uploaded program with its initial parameters and the Arduino bootloader itself;
-- **input/output ports**—23 I/O lines are available for connecting external devices (20 of
+- **input/output ports** — 23 I/O lines are available for connecting external devices (20 of
   them are brought out on the Arduino Uno);
-- **analog-to-digital converter** (ADC)—the controller has 6 inputs (in the Arduino Uno
+- **analog-to-digital converter** (ADC) — the controller has 6 inputs (in the Arduino Uno
   version) where it converts the incoming analog signal (a continuously changing voltage)
   into a sequence of digital values; the converter resolution is 10 bits, i.e. the analog
   signal is turned into integers in the range from 0 to 1023;
-- **power supply**—the supported range is from 1.8 to 5.5 V; what matters to us is that on
+- **power supply** — the supported range is from 1.8 to 5.5 V; what matters to us is that on
   the I/O ports we work with voltages up to 5 V, and a high signal (`HIGH`) at a digital port
   input/output is about 5 V.
 
@@ -70,7 +70,7 @@ programmer:
 > Arduino Uno controller?
 
 The structure of the controller looks complicated at first glance, but the controller works
-in a rather primitive way. If we look inside the central processor, we will see that at each
+in a rather simple way. If we look inside the central processor, we will see that at each
 moment of time (in electronics this is called a *clock cycle*; cycles follow each other at the
 clock frequency, see above) the next instruction, called *machine code*, is fed to the input
 of the central processor and decoded. The individual 0s and 1s of this code trigger various
@@ -87,7 +87,7 @@ operation:
 So a controller is just a complex state machine that receives instruction codes as input;
 like events in HSM, these codes may or may not change the current state of the controller.
 
-Programmers find it inconvenient to work with machine codes, so programming languages were
+Programmers find it inconvenient to work with a machine codes, so programming languages were
 invented. The most primitive languages, assembly languages, are simply letter notations for
 machine codes:
 
@@ -99,12 +99,12 @@ bytes). By the way, if you want to learn assembly programming, we recommend the 
 ["Human Resource Machine"](https://tomorrowcorporation.com/humanresourcemachine), available on
 Steam.
 
-Writing programs in assembly is slow and hard. Every action in a program has to be broken
+Writing programs in assembly language is slow and hard. Every action in a program has to be broken
 down into elementary instructions such as `MOV` ("put a number into a memory cell"), `JMP`
 ("jump to the given address"), and so on. That is why programmers started to use high-level
-languages, which let them pay more attention to the program logic, and then moved on to
-visual languages, in which code is generated from diagrams. Next we will get to know the most
-popular languages for programming controllers—C and C++.
+languages that let them pay more attention to program logic, and later moved on to
+visual languages in which code is generated from diagrams. Next we will get to know the most
+popular languages for programming controllers — C and C++.
 
 ### 6.2. High-level programming languages. The C programming language
 
@@ -122,20 +122,20 @@ int main()
 }
 ```
 
-The C language was created in the second half of the 20th century for programming computers
-built on different central processors and architectures. The idea of the language was that
+The C language was created in the early 1970s for programming computers
+built on different processors and architectures. The idea of the language was that
 you could write a program once and then reuse it without changes on many computers with
-different architectures and, accordingly, different machine codes. So once you have written C
+different architectures and therefore different machine codes. So once you have written C
 code for Arduino, you can use the same program no matter which controller is on your board.
 Many programs and operating systems have been written in C, the best known of them being UNIX
 and GNU/Linux. Anyone can study the C source code of GNU/Linux.
 
-Making programs portable requires a special way of working: writing a program in C involves
+Making portable programs requires a special way of working: writing a program in C involves
 several stages.
 
 ![Stages of turning a program from source code into an executable file](images/compilation.svg)
 
-First, the programmer *writes the program text* (the code) and saves the source files to
+First, the programmer *writes the program* (the code) and saves the source files to
 disk. A program may consist of several modules located in different files. Traditionally, C
 uses files with the extensions `.h` (headers) and `.c` (program texts). Besides the code
 files, you may need settings files or build instructions (for example, a `Makefile` or `cmake`
@@ -175,7 +175,7 @@ typical for controller programming.
 
 Imagine that a C program has to control a smart greenhouse and open and close the windows
 depending on the time of day: in the morning the windows should open, and for the night they
-should close. We will tell day from night by the value of the light sensor (see the previous
+should close. We could tell day from night by the value of the light sensor (see the previous
 lesson). The state machine diagram for controlling the greenhouse is shown in the figure:
 
 ![State machine diagram for controlling the smart greenhouse](diagrams/6/greenhouse-sm.svg)
@@ -192,7 +192,7 @@ greenhouse hardware:
 #define DAY_LIGHT 300
 int timer = 0;
 
-/* the function virtually opens and closes the window */
+/* the function simulates opening and closing the window */
 void set_window(int open)
 {
     if (open) {
@@ -214,8 +214,8 @@ At the very beginning of the program we include the libraries we need: standard 
 input/output and math.
 
 Before the functions are defined, the constant `DAY_LIGHT` and the integer variable `timer`
-are declared. They will come in handy later. You can also see comments in the program—they
-are marked with the symbols `/* … */` and contain explanations of the code.
+are declared. They will come in handy later. You can also see comments in the program — they
+are marked with the symbols `/* … */` and contain explanations of the surrounding code.
 
 The first function takes an argument and simply prints text messages. The second function
 takes no arguments but returns an integer. In C a function is defined as follows:
@@ -242,7 +242,7 @@ Functions are needed to perform some actions, which are described in the body of
 enclosed in curly braces (`{}`). Each action is described by a statement, which must end with
 a semicolon (`;`).
 
-Functions can call functions; in that case the function name is followed by its arguments in
+Functions can call other functions. In that case the function name is followed by its arguments in
 parentheses, separated by commas.
 
 In the example above, the first function calls the standard function `printf`, which prints
@@ -250,7 +250,7 @@ the string given in parentheses. In C, strings are written in double quotes. At 
 string there is the special character `\n`, which means "move the cursor to a new line". The
 variable `timer` is passed to `printf` as the second parameter, and its value replaces the
 special code `%d` that appears earlier in the string. So the message about opening or closing
-the window will come with the current time.
+the window will come with the current timestamp.
 
 The `set_window` function is written so that the printed string depends on its argument: if
 you pass `1` or any non-zero value as the `open` argument, it prints that the window is open,
@@ -275,7 +275,7 @@ the program if the variable `timer` keeps growing. By comparing the result of th
 `get_light()` function with the constant `DAY_LIGHT`, we can detect the start of day and
 night.
 
-> **Question:** Study the light graph simulated in the program. How many times will the state
+> **Question:** Examine the light graph simulated in the program. How many times will the state
 > machine go from the "Day" state to the "Night" state during 300 seconds of the program's
 > operation?
 
@@ -290,7 +290,7 @@ the same time is called their curse. We are talking about *pointers*, that is, t
 store the address of other memory cells in memory and to access them.
 
 The memory of a computer or controller is organized as a large set of cells, each of which
-stores a single byte of information. Each such cell has its own sequence number, or *address*.
+stores a single byte of information. Each cell is identified by its address.
 In the figure below, memory is shown in rows of 16 bytes, and each cell has a 2-byte address
 written in hexadecimal notation.
 
@@ -299,7 +299,7 @@ written in hexadecimal notation.
 When you declare a variable in a program, the compiler substitutes the address where that
 number or string is located every time the variable is used. For example, the variable `timer`
 will have the address `0x1012` (by the way, this is exactly how you write a hexadecimal number
-in C—with the `0x` prefix). This way the programmer does not have to think about where exactly
+in C — with the `0x` prefix). This way the programmer does not have to think about where exactly
 the loader or the operating system will place the variable.
 
 In the memory of the ATmega328P microcontroller used in the Arduino Uno, data is stored from
@@ -325,7 +325,7 @@ In C and C++ the following expressions are used to work with pointers:
 | Getting the contents of the memory cell the pointer points to | The `*` sign before the pointer name returns the value in memory at this address or lets you write a new value at this address | `count = *t;`<br>`*t = 20;` |
 
 The difficulty of working with pointers is that accessing a wrong address can cause a critical
-error. For example, if you run the following code:
+error. For example, running the following code:
 
 ```c
 int *t = NULL;
@@ -365,7 +365,7 @@ next_number_ptr(&y);
 /* after the call, y == 6 */
 ```
 
-In the first function, the argument—an integer variable—is increased by 1. But this does not
+In the first function, the argument — an integer variable — is increased by 1. But this does not
 affect the value of the passed variable `x`, because when the function is called, the value of
 `x` is copied into the variable `a`. If we use a pointer instead, as in the second example,
 the address is copied into the function, so we can directly change the contents of the memory
@@ -424,7 +424,7 @@ int main(int argc, char** argv)
 ```
 
 Every C program must have a `main` function: program execution starts with it. In this
-function we have implemented the main while loop, which runs until the value of the variable
+function we have implemented a while loop, which runs until the value of the variable
 `timer` reaches `300`.
 
 At the end of the loop we call the special function `next_second`, which pauses for `1` second
@@ -445,9 +445,8 @@ Next we will try to compile and run this program on the command line.
 
 ### 6.4. Working with the compiler on the command line
 
-Let us try to compile the program by running the compiler on the command line. The GNU/Linux
-operating system is convenient for working on the command line; Mac OS X or the WSL subsystem
-in Windows will also do. Otherwise, to build the program you will have to install a
+The GNU/Linux operating system is convenient for working on the command line; Mac OS X or the WSL subsystem
+in Windows will also do. Otherwise, to build the program you will have to install an integrated
 development environment such as Visual Studio or MinGW + VS Code.
 
 Suppose you saved the program in a file named `cleverfarm.c`. Then you can compile and link it
@@ -457,15 +456,15 @@ into an executable file with the following command:
 $ gcc -Wall -o cleverfarm cleverfarm.c -lm
 ```
 
-The `gcc` command runs the GNU C Compiler—probably the most widely used C compiler in the
+The `gcc` command runs the GNU C Compiler — probably the most widely used C compiler in the
 world today, part of the GNU free software collection and of the GNU/Linux operating system.
-Several parameters are passed to the command:
+Several arguments are passed to the command:
 
 - `-Wall` tells the compiler to check the code more thoroughly and to print warnings about
   possible errors and incorrect code;
 - `-o cleverfarm` gives the name of the future executable file;
 - `cleverfarm.c` gives the name of the file to compile;
-- `-lm` links the math library; this is needed because we used the `sin` function from it.
+- `-lm` links the math library; it is needed because we used the `sin` function from it.
 
 When you run the command, you may get warnings and error messages, or you may get no message
 at all. The latter means that everything is fine: in UNIX and GNU/Linux programs by convention
@@ -505,7 +504,7 @@ Time 216: Window opened!
 ```
 
 You can see that the program starts with a couple of messages that look strange at first
-glance, and then settles into the basic sequential logic—it works correctly according to the
+glance, and then settles into the basic sequential logic — it works correctly according to the
 graph of the function we showed above.
 
 > **Question:** Why do you think the program produced this output, and how is it related to
@@ -523,18 +522,17 @@ application programs.
 The C++ language was proposed as an improvement of C that keeps all its flexibility and other
 strengths. The name C++ contains a pun that programmers love: the `++` operator in C means
 "increase the value of a variable by 1". One of the most important extensions in C++ was
-support for *object-oriented programming* (OOP). This popular programming style is based on
+support for *object-oriented programming* (OOP). This popular programming paradigm is based on
 defining *objects* and *classes* of objects that store all the necessary information about
 themselves, change when special action functions are called, interact with each other this
 way, and maintain their internal state. Thanks to OOP, programmers can represent the whole
 programmed world as objects and their interactions.
 
-Let us try to "translate" our greenhouse state machine diagram into the language of OOP as
-implemented in C++:
+Let us try to implement our greenhouse state machine diagram in C++ with OOP:
 
 ![State machine diagram for controlling the smart greenhouse in C++](diagrams/6/greenhouse-c++.svg)
 
-What has changed in this diagram? Controlling the window and getting information from the
+What has been changed in this diagram? Controlling the window and getting information from the
 sensor are now "packed" into function calls of the objects with the same names, `window` and
 `light_sensor`. In C++ you can call predefined functions (or, as they are called in C++, class
 *methods*) of objects with the dot symbol (`.`), or with the arrow (`->`) if we call them
@@ -606,10 +604,9 @@ input/output and math. In C++ the header names of the standard libraries may dif
 also notice that C++ has single-line comments marked with two slashes `//` (this kind of
 comment has also been available in C since the C99 standard).
 
-Before using objects in C++, you first need to define a class of objects—in fact, to define
-your own complex data type with the word `class` and the class name. A class can contain
-internal constants and variables as well as functions, or methods, which can access not only
-their arguments but also the constants and variables described in the class.
+Before using objects in C++, you first need to define a class of objects — in fact, to define
+your own complex data type with the word `class` and the class name. A class can contain constants and variables as well as 
+functions (methods), which can access not only their arguments but also the constants and variables defined in the class.
 
 The description of the first class, `Window`, starts with a special function whose name is the
 same as the class name. This is the constructor, the function that is called when an object is
@@ -710,7 +707,7 @@ int main(int argc, char** argv)
 ```
 
 The state machine control code has been moved into a class description that is already
-familiar to us—`StateMachine` for the state machine. An interesting new feature here is the
+familiar to us — `StateMachine` for the state machine. An interesting new feature here is the
 `throw` construct, the C++ way of handling errors neatly, which is called exceptions. At any
 moment the program can "throw" an exception using the `throw` operator with some argument.
 This is similar to events in a state machine, which can be caught and handled at some higher
@@ -721,7 +718,7 @@ C++ programs also use the `main` function. In this case the `main` function cont
 declaration of the variable `timer` with the global time in seconds, the declarations of the
 window, light sensor, and state machine objects, and the basic program loop.
 
-Let us try to compile the program by running the C++ compiler on the command line. Suppose you
+Let us try to compile the program by running the C++ compiler on the command line. Let’s say you
 saved the program in a file named `cleverfarm.cpp`. Then you can compile and link it into an
 executable file with the following command:
 
@@ -730,7 +727,7 @@ $ g++ -Wall -o cleverfarm++ cleverfarm.cpp
 ```
 
 The `g++` command runs the GNU C++ Compiler, part of the GNU free software collection and of
-the GNU/Linux operating system. Several parameters are passed to the command:
+the GNU/Linux operating system. Several arguments are passed to the command:
 
 - `-Wall` tells the compiler to check the code more thoroughly and to print warnings about
   possible errors and incorrect code;

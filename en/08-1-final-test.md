@@ -53,13 +53,16 @@ delays in an Arduino program? Choose all the correct options:
 
 ## Question 6
 
-Choose which of the programs below are state machine diagrams:
+Select which of the diagrams below are state machine diagrams:
 
 1.  ![Diagram 1](images/final-test-1.png)
 2.  ![Diagram 2](images/final-test-2.png)
 3.  ![Diagram 3](images/final-test-3.png)
 4.  ![Diagram 4](images/final-test-4.png)
 5.  ![Diagram 5](images/final-test-5.png)
+
+*Diagram 5: screenshot of the Scratch visual programming environment (interface in Russian).*
+
 6.  ![Diagram 6](images/final-test-6.jpg)
 
 *Labels in diagram 6: ОЖИДАНИЕ — WAITING; ДВИЖЕНИЕ — MOVING; ВВЕРХ — UP; ВНИЗ — DOWN;
@@ -74,7 +77,7 @@ door_clear.*
 
 ## Question 7
 
-Point out the errors made when creating this state machine diagram:
+Identify the errors made when creating this state machine diagram:
 
 ![Diagram with errors](images/final-test-errors.png)
 
@@ -93,7 +96,7 @@ Point out the errors made when creating this state machine diagram:
   - the diagram has no initial pseudostate;
   - the composite state with the choice has no initial pseudostate;
   - wrong shape of the choice pseudostate (it must be a diamond);
-  - there is no incoming transition to the choice pseudostate;
+  - no incoming transition to the choice pseudostate;
   - the transitions leaving the choice pseudostate must have guard conditions;
   - a conflict between two transitions on the `NUMBER_NOT_IN_DB` event: the transition is
     ambiguous;
