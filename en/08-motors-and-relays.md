@@ -4,7 +4,7 @@
 
 # 8. Controlling external devices: using motors and relays
 
-This is the final lesson of the course. In it you will reconstruct the logic of how state
+This is the final lesson of the course. In this lesson you will reconstruct the logic of how state
 machines run, practice the key concepts of state machines (process, state, event, and
 others), and connect the control of an autonomous system with the physical processes in
 the surrounding world that the system has to take into account in its work. In the
@@ -27,13 +27,13 @@ diagram below:
 
 ![Characteristics of a cyber-physical system](images/cybphy-systems.png)
 
-Every cyber-physical system—and the smart greenhouse is no exception—is created and
+Every cyber-physical system — and the smart greenhouse is no exception — is created and
 programmed on the basis of a particular view of the world or, in scientific terms, an
 *ontology*. Depending on the ontology, a programmer may create completely different
 control programs.
 
-For example, in agriculture we can see two diametrically opposed examples that require
-very different control systems:
+For example, in agriculture we can see two diametrically opposed approaches 
+that require very different control systems:
 
 - **Industrial agriculture**, where we need to minimize the variety of living species in
   the area so that no pests or pathogenic bacteria bother the plant. Such a system is
@@ -55,7 +55,7 @@ The smart greenhouse is controlled by an autonomous system that relies on data f
 thermometer, a light sensor, and a soil moisture sensor. The system controls ventilation
 and soil watering, providing the right conditions for growing the crop.
 
-> **Question:** Which ontology do you think this greenhouse model is based on—industrial
+> **Question:** Which ontology do you think this greenhouse model is based on — industrial
 > or nature-aligned? Why?
 
 Here is a task about this greenhouse for you to solve:
@@ -107,7 +107,7 @@ into several steps.
 A first simple way to describe the control process is to identify the links, patterns,
 and meaningful recurring blocks of action for the future program. For example, the graphs
 show that the fans and the opening of the windows are linked, and these changes happen
-only in the daytime—when certain temperature thresholds are reached. Watering, in turn,
+only in the daytime — when certain temperature thresholds are reached. Watering, in turn,
 happens at night when the soil moisture becomes low.
 
 > **Question:** Look at the smart greenhouse graphs, which include the measured
@@ -142,12 +142,12 @@ may look for each type.
 The state changes, and certain actions start to run in the new state.
 
 For this, the state machine may use two *states* (the old behavior and the new one), and
-an *event* that causes the change of these states must be defined (possibly with a
+an *event* that triggers the change of these states must be defined (possibly with a
 condition, written in square brackets). On entry to the new state, the *commands*
 associated with this state are executed.
 
 A command or a set of commands can be chosen from the available icons (for example, "Turn
-on fan"). But only one event with a condition is available to us—the timer firing.
+on fan"). But only one event with a condition is available to us — the timer firing.
 
 The most important and creative part here is *choosing the names* of the states, since
 they carry the essence of the states that control the greenhouse.
@@ -223,12 +223,12 @@ parent state, the event will not fire either.
 Drawing a state machine diagram, like any kind of programming, is a creative process.
 When building the HSM structure, we recommend following these principles:
 
-1.  **Hierarchy**—states are nested inside each other. Parent states describe the most
+1.  **Hierarchy** — states are nested inside each other. Parent states describe the most
     general characteristics of the system operation, child states describe more specific
     ones. The hierarchy should be reflected in the state names as well.
-2.  **Reuse**—if two parts of the diagram perform the same actions, it may be worth
+2.  **Reuse** — if two parts of the diagram perform the same actions, it may be worth
     merging them to get a more compact and readable diagram structure.
-3.  **Completeness**—the state machine should describe all the control operations that we
+3.  **Completeness** — the state machine should describe all the control operations that we
     can find on the graphs.
 
 If you followed our recommendations, you might have got the following diagram:
@@ -247,8 +247,8 @@ your head) does not contradict the graphs and the design of the greenhouse.
 
 In theory, controlling a greenhouse looks quite clear. But how are all these processes
 implemented in the physical world? Greenhouses use many of the devices we have talked
-about—moisture and light sensors, relay-controlled motors, fans, pumps, and so on. Let us
-look at a smart greenhouse prototype using two of its functions as an example—watering
+about — moisture and light sensors, relay-controlled motors, fans, pumps, and so on. Let us
+look at a smart greenhouse prototype using two of its functions as an example — watering
 and ventilation.
 
 The figure shows an example of automated watering in the real world:
@@ -295,32 +295,17 @@ First try to draw the diagram yourself, and only then look at our solution.
 The most logical and simple solution seems to be two states, "On" and "Off", on entry to
 which the pump is switched on and off, respectively. However, we can send such a signal
 directly only if we have a special high-level "Pump" component. Imagine that we have no
-such component—how then can we start the pump using a relay?
+such component — how then can we start the pump using a relay?
 
 An example of a simple diagram for the pump:
-
-![Hand-drawn diagram for the pump](images/pump-diagram.jpg)
-
-*Labels: ВЫКЛ — Off; ВКЛ — On; ВХОД / НАСОС_ВЫКЛ — entry / pump_off; ВХОД / НАСОС_ВКЛ —
-entry / pump_on; КНОПКА_ЗАЖАТА — BUTTON_HELD; КНОПКА_ОТЖАТА — BUTTON_RELEASED.*
-
-Alternatively, the diagram can be drawn as follows:
 
 ![Diagram for the pump](diagrams/8/pump.svg)
 
 For this we will use a *digital output* on which we will control the voltage. When the
 voltage is high (HIGH), the contact inside the relay snaps shut, letting the current flow
-to the motor and the pump—watering takes place. Conversely, when the voltage is low
-(LOW), the relay stays in place and no current flows—the pump does not work. The updated
+to the motor and the pump — watering takes place. Conversely, when the voltage is low
+(LOW), the relay stays in place and no current flows — the pump does not work. The updated
 diagram looks like this:
-
-![Hand-drawn diagram for voltage control](images/pump-power-diagram.jpg)
-
-*Labels: ВКЛ — On; ВЫКЛ — Off; ВХОД / НАПРЯЖЕНИЕ_HIGH — entry / voltage_HIGH; ВХОД /
-НАПРЯЖЕНИЕ_LOW — entry / voltage_LOW; КНОПКА_ЗАЖАТА — BUTTON_HELD; КНОПКА_ОТЖАТА —
-BUTTON_RELEASED.*
-
-Alternatively, the diagram can be drawn as follows:
 
 ![Diagram for voltage control](diagrams/8/pump-power.svg)
 
@@ -330,8 +315,8 @@ plants using a relay.
 #### Ventilation
 
 For automatic watering an ordinary relay was enough: it works like a switch (apply
-voltage—the pump switches on—watering starts; remove the voltage—the pump switches
-off—watering stops). For climate control, however, the task gets harder. How, for
+voltage — the pump switches on — watering starts; remove the voltage — the pump switches
+off — watering stops). For climate control, however, the task gets harder. How, for
 example, can we open the window (vent) of a smart greenhouse exactly halfway or smoothly
 adjust the fan speed?
 
@@ -340,7 +325,7 @@ For fine adjustment, engineers use a **servo motor**. An example of a servo:
 ![A servo](images/servo.png)
 
 While a relay simply supplies or cuts off power, a *servo* continuously controls its own
-position using **PWM—pulse-width modulation** technology. PWM controls electronics by
+position using **PWM — pulse-width modulation** technology. PWM controls electronics by
 changing the duration of current pulses at a fixed frequency.
 
 ##### Pulse-width modulation
@@ -354,14 +339,14 @@ the lamp barely glows.
 
 ![PWM example 2](images/pwm-2.png)
 
-In the second graph the current flows exactly half the time (50% duty cycle)—the pulse
+In the second graph the current flows exactly half the time (50% duty cycle) — the pulse
 width equals the pause, and the lamp shines at half power.
 
 ![PWM example 3](images/pwm-3.png)
 
 And the third graph shows a 100% duty cycle: there are no pauses, and the current flows
 continuously. By changing the width of these pulses, we smoothly dose the energy. A person
-physically could not do this by hand—the microsecond switching is handled entirely by
+physically could not do this by hand — the microsecond switching is handled entirely by
 PWM.
 
 It is important to note that a microcontroller cannot smoothly change the value of a
@@ -388,7 +373,7 @@ Today PWM is used everywhere:
   distortion. OLED smartphone screens work the same way: at low brightness, the pauses
   between pixel flashes become longer, and sensitive people may notice flickering.
 
-> **Interactive:** Let us try to catch PWM with our own eyes. To do this, we will run two
+> **Try it yourself:** Let us try to catch PWM with our own eyes. To do this, we will run two
 > tests with your smartphone:
 >
 > 1.  "Pencil fan"
@@ -403,7 +388,7 @@ Today PWM is used everywhere:
 >
 > > Take a second smartphone, turn on its camera, and point it at the screen of the phone
 > being tested (with the brightness set to the minimum). On the camera screen you will see
-> black running stripes—these are exactly the phases when the screen goes completely dark.
+> black running stripes — these are exactly the phases when the screen goes completely dark.
 > The lower the brightness, the wider and clearer these stripes will be.
 
 ##### PWM control in Cyberiada IDE
@@ -423,10 +408,12 @@ up an LED strip, change the fan speed, or start a motor.
 
 ![Choosing the PWM component](images/cybide-pwm-component.png)
 
+*Labels: ШИМ — PWM; Это широтно-импульсная модуляция — This is pulse-width modulation; Она используется для регулирования напряжения на пинах — It is used to regulate the voltage on the pins; Это позволяет управлять яркостью светодиодов, скоростью вращения моторов и т.д. — This allows controlling the brightness of LEDs, the rotation speed of motors, etc.*
+
 ###### Sending commands
 
 The Servo component (*Сервопривод*) also has a pulse width, but here it is set in
-microseconds (from 544 to 2400 µs). A servo has its own motor and control board—it does
+microseconds (from 544 to 2400 µs). A servo has its own motor and control board — it does
 not ask the Arduino for operating power over the signal wire (it has a separate power
 supply). Instead, PWM is used here as a command: if a short 544-microsecond signal
 arrives, the servo must turn to 0 degrees, and if a long 2400-microsecond one arrives, it
@@ -434,13 +421,15 @@ must turn to 180 degrees.
 
 ![Choosing the Servo component](images/cybide-servo-component.png)
 
+*Labels: Сервопривод — Servo; Компонент для взаимодействия с сервоприводом — Component for interacting with a servo; Параметры — Parameters; Пин [pin] — Pin [pin]; Мин. угол [min] — Min. angle [min]; Макс. угол [max] — Max. angle [max]; Рекомендуемое значение: 544 — Recommended value: 544; Рекомендуемое значение: 2400 — Recommended value: 2400.*
+
 Thus, ordinary PWM delivers power, while servo PWM carries information about the exact
-angle of rotation. The first is used in simple devices that control intensity—brighter,
+angle of rotation. The first is used in simple devices that control intensity — brighter,
 faster, louder (power 0–255). The second is used in smarter devices that have their own
 control boards and wait for commands of exact position: where to turn, which way to go,
 and so on (microseconds from 544 to 2400).
 
-> **Interactive**: In which of the following cases should the PWM value be set in power
+> **Try it yourself**: In which of the following cases should the PWM value be set in power
 > levels (from 0 to 255), and in which in microseconds (from 544 to 2400):
 >
 > 1.  Smoothly change the rotation speed of an exhaust cooling fan;
@@ -463,7 +452,7 @@ context of applied tasks.
 
 Let us solve the following task:
 
-> **Watering at the press of a button**
+> **Watering on a button press**
 >
 > Write a program for a greenhouse in which watering is done when a button is pressed.
 > Build a prototype of this greenhouse using an Arduino microcontroller.
@@ -516,7 +505,7 @@ The resulting diagram in Cyberiada IDE:
 ![Diagram for applying voltage to the relay](images/waterpump-diagram.png)
 
 This simple circuit lets us send the required voltage to the relay pin, which in turn
-starts the pump. Later the greenhouse automation can be improved—for example, by
+starts the pump. Later the greenhouse automation can be improved — for example, by
 connecting sensors (for example, light or soil moisture sensors) and an LCD display that
 shows the current soil state, the date of the last watering, and so on.
 
@@ -585,7 +574,7 @@ The final diagram in Cyberiada IDE may look like this:
 PWM](images/pwc-light-diagram.png)
 
 Note that for the program to work correctly, the PWM and the LED must be connected to the
-same PWM-capable pin (on the Arduino Uno these pins are marked with the "~" sign—3, 5, 6,
+same PWM-capable pin (on the Arduino Uno these pins are marked with the "~" sign — 3, 5, 6,
 9, 10, 11). If needed, you can improve the program by adding a second button that lowers
 the brightness.
 
@@ -644,9 +633,9 @@ Since the Servo is a smart module, the program can be implemented in two ways:
 The servo angle can be set directly with the `Set angle` (*Установить угол*) command.
 Then the program will consist of three successive states:
 
-- `Tightly closed`—0°;
-- `Open 45 degrees`—45°;
-- `Fully open`—180°.
+- `Tightly closed` — 0°;
+- `Open 45 degrees` — 45°;
+- `Fully open` — 180°.
 
 A version of the program that sets the angle in degrees:
 

@@ -5,7 +5,7 @@
 # 4. The state machine programming language (HSM) for real devices
 
 This lesson takes a deeper look at the HSM language. We will study the third key
-element—the action—and get to know a number of secondary but no less important elements. In
+element — the action — and get to know a number of secondary but no less important elements. In
 the practical part, we will program a device for the game Capture the Flag.
 
 ## Theoretical part
@@ -42,9 +42,9 @@ because of an event. For example, on exit from "Grilling" the grilling timer is 
 
 Note that in state machine diagrams **entry and exit are not events**, but special
 technical notations that let us perform actions when the states switch. An entry or exit
-action may consist of several commands executed one after another.
+behavior may consist of several commands executed one after another.
 
-Besides entry and exit, actions can also follow events—on transitions and inside states.
+Besides entry and exit, actions can also follow events — on transitions and inside states.
 Then the actions are written after the event name and the slash character. Let's look at
 this using the simplest diagram of a lighthouse.
 
@@ -103,7 +103,7 @@ threshold value is not reached, the transition will not happen: the event will b
 #### Choice pseudostate
 
 Another interesting element is the **choice pseudostate**. It lets you implement
-branching—when the system has different operating scenarios depending on some parameter. The
+branching — when the system has different operating scenarios depending on some parameter. The
 choice pseudostate is drawn as a diamond with arrows going from it to the corresponding
 states.
 
@@ -144,13 +144,13 @@ and it is drawn as a filled circle surrounded by another circle.
 #### How does a computer remember everything?
 
 Autonomous systems, just like people, have *memory*: a special storage where data is kept
-for later use. It uses a special language—binary encoding, which means that everything is
+for later use. It uses a special language — binary encoding, which means that everything is
 written as ones and zeros. This is needed so that the processor (the brain of the system) can
 read data from memory and write data to it. Programs use ***variables*** to access memory.
 
 A variable is a memory cell that stores certain data. In state machines, the Counter module
 (*Счетчик*) is often used for such cells. With it, you can store values and perform
-mathematical operations on them—first of all, addition and subtraction.
+mathematical operations on them — first of all, addition and subtraction.
 
 At the beginning, it is important to *initialize* the counter: give it an initial value
 before the program starts, usually "0". If you don't, the program may produce an error or
@@ -172,7 +172,7 @@ Let's try to program such a winner detector:
 
 > **Capture the Flag**
 >
-> Think out a program for a winner detector of the game Capture the Flag that makes the
+> Design a program for a winner detector of the game Capture the Flag that makes the
 > system work as follows:
 >
 > - counts the time of the game session (3 minutes by default);
@@ -185,8 +185,8 @@ first try to solve the problem on your own and only then look at our solution.
 From the problem statement, we can pick out three key operating modes of the future system:
 
 1.  Waiting for start;
-2.  Game—starting the timer and counting how long each team holds the flag;
-3.  Results—announcing the winner of this game session.
+2.  Game — starting the timer and counting how long each team holds the flag;
+3.  Results — announcing the winner of this game session.
 
 Based on these modes, we can draw the following state machine diagram:
 
@@ -198,9 +198,9 @@ A short commentary on the diagram:
 |----|----|
 | `Waiting for start` | An empty state for waiting. As soon as the start button is pressed, the 3-minute timer starts and the machine moves to the next state, `Game`. |
 | `Game` | The parent state that contains three child states: `Waiting for capture`, `Reds`, and `Greens`.<br>When the game session time is over, the machine moves to the choice pseudostate in the `Results` state. |
-| `Waiting for capture` | The game starts in this state, because neither team holds the flag yet.<br>The machine leaves the state when one of the teams presses its button for the first time. |
-| `Reds` | On entry to the state, the red lamp turns on. Once a second, the red counter is updated by adding one.<br>The machine leaves the state if the green team presses its button. |
-| `Greens` | On entry to the state, the green lamp turns on and the red one turns off. Once a second, the green counter is updated by adding one.<br>The machine leaves the state if the red team presses its button. |
+| `Waiting for capture` | The game starts in this state, because neither team holds the flag yet.<br>The transition out of the state occurs if one of the teams presses its button for the first time. |
+| `Reds` | On entry to the state, the red lamp turns on. Once a second, the red counter is updated by adding one.<br>The transition out of the state occurs if the green team presses its button. |
+| `Greens` | On entry to the state, the green lamp turns on and the red one turns off. Once a second, the green counter is updated by adding one.<br>The transition out of the state occurs if the red team presses its button. |
 | `Results` | The machine enters the state when the timer expires. The state contains a choice pseudostate that compares the counter values of the two teams. |
 | `Reds won` | If the red counter is greater than the green counter, the machine moves to this state. On entry, the red lamp blinks. |
 | `Greens won` | If the green counter is greater than the red counter, the machine moves to this state. On entry, the green lamp blinks. |
@@ -319,10 +319,10 @@ great :)
   diagrams](https://cyberphys.ru/t/vvedenie-v-konechnye-avtomaty-i-diagrammy-sostoyanij/20)
   (in Russian)
 - [The standard of the extended hierarchical state machine programming
-  language](https://kruzhok.org/tpost/cfgv6yn3v1-almanah-kiberfiziki-vipusk-1) (in Russian) //
+  language](https://journal.kruzhok.org/tpost/cfgv6yn3v1-almanah-kiberfiziki-vipusk-1) (in Russian) //
   Cyber-Physics Almanac: Issue 1, 2024 / Eds.: A. I. Fedoseev, O. E. Kuskova. Moscow:
   Association of Technology Club Participants, the National Cyber-Physical Platform, 2025.
 - Voevodin, I. G., Voevodina, A. I., Tsyrulnikov, E. S., Shumak, K. A. [Fundamentals of
   event-driven programming and extended hierarchical state machine programming
-  (HSM)](https://kruzhok.org/tpost/8ci7m845y1-osnovi-sobitiinogo-programmirovaniya-i-p) (in
+  (HSM)](https://journal.kruzhok.org/tpost/8ci7m845y1-osnovi-sobitiinogo-programmirovaniya-i-p) (in
   Russian). Moscow: Association of Technology Club Participants, 2024.
