@@ -55,7 +55,8 @@ and ПНСТ 983-2024 (the index of English equivalents).
 | diagrams in the IDE screenshots (state headers) | the state names relabelled |
 | drawings, charts, schematics, test figures with typed text | the labels relabelled |
 | Cyberiada IDE interface screenshots (`cybide-*.png`, `cyberiada-ide.png`), third-party screenshots (`smartlamp-control.png`, `final-test-5.png`) | kept Russian, the text gives the labels |
-| handwritten sketches (`led*.jpg`, `simple-led.jpg`, `semaphore-scheme.png`, `semaphore-hsm-drawing*`, `semaphore-walker.jpg`, `pump*-diagram.jpg`, `final-test-6.jpg`) | kept Russian, a *Labels:* line under each translates them |
+| handwritten sketches with English labels (`led.jpg`, `led-states.jpg`, `semaphore-scheme.png`, `semaphore-walker.jpg`) | redrawn / relabelled in a handwritten style |
+| other handwritten sketches (`simple-led.jpg`, `semaphore-hsm-drawing*`, `pump*-diagram.jpg`, `final-test-6.jpg`) | kept Russian, a *Labels:* line under each translates them |
 | photos and figures without Russian text | copied |
 
 ## Updating

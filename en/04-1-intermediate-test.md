@@ -6,8 +6,7 @@
 
 ## Question 1
 
-Choose the devices for which the event-driven programming paradigm is the more appropriate
-choice:
+Select the devices for which the event-driven programming paradigm is more appropriate:
 
 - Rubik's Cube solver
 - Mars rover
@@ -40,7 +39,7 @@ What does the abbreviation HSM stand for?
 
 ## Question 5
 
-Which elements do NOT belong to HSM:
+Which elements do NOT belong to HSM?
 
 - Loop
 - State

@@ -6,8 +6,8 @@
 
 Course authors: Anita Khodova, Alexey Fedoseev, and Gleb Chekmarev
 
-This mini-course is an introduction to programming autonomous digital devices in the HSM
-visual language and in C++. Eight lessons lie ahead of us:
+This mini-course is an introduction to programming autonomous digital devices in the HSM visual
+language and in C++. Eight lessons lie ahead:
 
 1.  [Introduction to digital electronics and microcontrollers](01-digital-electronics.md)
 2.  [State machines for controlling a traffic light on Arduino](02-traffic-light-sm.md)
@@ -59,7 +59,7 @@ practical part to complete the course in full.
 
 - **Online courses:**
   - [Programming autonomous systems using the game "Berloga: Apiary
-    Defence"](https://www.lektorium.tv/programmirovanie-avtonomnyh-sistem) (in Russian)
+    Defense"](https://www.lektorium.tv/programmirovanie-avtonomnyh-sistem) (in Russian)
   - [Programming an autonomous character in video games](https://games.kruzhok.org/courses/1)
     (in Russian)
   - [Educational course for the "Technology and Cyber-Physics" track of NTO Junior

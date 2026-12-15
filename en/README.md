@@ -38,5 +38,5 @@ The text and images of the course are distributed under the GNU Free Documentati
 * [Miro Samek's HSM for Embedded Systems](https://www.state-machine.com/)
 * [The open online course "Programming autonomous systems"](https://www.lektorium.tv/programmirovanie-avtonomnyh-sistem)
   (in Russian)
-* [Programming in Berloga, the National Cyber-Physical Platform](https://platform.kruzhok.org)
+* [Programming in Berloga, the National Cyber-Physical Platform](https://platform.kruzhok.org/apiary-en)
   (in Russian)

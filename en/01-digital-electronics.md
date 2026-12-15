@@ -11,8 +11,7 @@ programming, controlling such devices is much easier than it may seem.
 
 ## Theoretical part
 
-If you want to get acquainted with controller programming and take the lessons online, you
-can study only the theoretical part of the lesson.
+To get familiar with controller programming and complete the lessons online, you can study only the theoretical part of the lesson.
 
 ### 1.1. The invisible helper
 
@@ -53,8 +52,7 @@ tens of tons, and the punched cards for calculations were changed by hand by typ
 
 Today, powerful laptops weigh about two kilograms, are easy to carry, and run on battery
 for more than ten hours. These changes became possible because components became many
-times smaller—for example, modern transistors are smaller than a human erythrocyte (red
-blood cell).
+times smaller. For example, modern transistors are smaller than a human erythrocyte (red blood cell).
 
 ![A personal computer—a laptop](images/notebook.png)
 
@@ -95,8 +93,7 @@ a breadboard. The figure shows a simple electrical circuit:
 
 ![Electrical circuit with an LED](images/circuit-led.png)
 
-In the circuit, the LED is connected to a power source (a 9 V "Krona" battery, the
-Russian name of the PP3 type) through a button and a resistor (1 kΩ), which is needed to
+In the circuit, the LED is connected to a power source (a 9 V Krona battery (the Russian name for the PP3 type)) through a button and a resistor (1 kΩ), which is needed to
 limit the current flowing through the LED. When the button is pressed, the circuit closes,
 current flows through it, and the LED lights up.
 
@@ -123,10 +120,9 @@ and easy to connect to a breadboard to assemble simple circuits without solderin
 In this lesson, we will build electronic circuits on a breadboard connected to an Arduino
 controller and study the programming of electronic systems.
 
-For the microcontroller to really control our system, we have to give it instructions in a
-special machine language. Such languages do not allow double meanings, so the system knows
-exactly what work to do. Fortunately, modern programmers do not need to learn the
-computer's machine language—it is enough to use a programming language that is compiled
+For the microcontroller to really *control* our system, we have to give it instructions in a
+special machine language. Such languages leave no room for ambiguity, so the system knows exactly what to do. Fortunately, modern programmers do not need to learn the
+computer's machine language — it is enough to use a programming language that is compiled
 into an executable file or firmware containing the executable program in machine code.
 
 In the next section, we will learn more about programming languages.
@@ -164,16 +160,11 @@ Let's draw a sketch for our task that answers these questions:
 
 ![LED modes](images/led.jpg)
 
-*Labels: ВЫКЛ — Off; ВКЛ — On; 1с — 1 s.*
-
 The LED works in two modes—when it is off and when it is on, and it switches between them
 once a second. Now we need to turn this sketch into a stricter diagram, which is drawn
 according to certain rules:
 
 ![Two LED states](images/led-states.jpg)
-
-*Labels: ВЫКЛ — Off; ВКЛ — On; entry / выключить светодиод — entry / turn the LED off;
-entry / включить светодиод — entry / turn the LED on.*
 
 Operating modes are shown as rectangles with rounded corners, and the commands inside are
 written in the format `entry/` (on entry) and `turn the LED off/on`.
@@ -181,15 +172,13 @@ written in the format `entry/` (on entry) and `turn the LED off/on`.
 > **Question:** Compare the sketch and the diagram—what is the diagram missing to match the
 > task?
 
+<!-- В оригинале - "смена режима", "режим" -->
 The condition for changing the mode is missing—an explanation of when to change the state
 of the LED! In state machine diagrams, events are placed on the arrows. We have also added
 an entry marker (the so-called initial pseudostate) to the diagram—a filled circle whose
 arrow shows which mode the device starts in.
 
-![A simple state machine diagram drawn by hand](images/simple-led.jpg)
 
-*Labels: ВЫКЛ — Off; ВКЛ — On; entry / выключить светодиод — entry / turn the LED off;
-entry / включить светодиод — entry / turn the LED on; 1с — 1 s.*
 
 ![A simple state machine diagram](diagrams/1/simple-diod.svg)
 
@@ -299,9 +288,9 @@ Now the left panel should show the added components:
 
 The program will have two states (or modes)—when the LED is not lit and when it is lit. To
 create the first state, double-click an empty spot on the screen. Then click the pencil
-icon in the right corner of the new state and rename the state to `Not lit`.
+icon in the right corner of the new state and rename the state to "`Off`".
 
-![The "Not lit" state](images/led-state-off.png)
+![The "`Off`" state](images/led-state-off.png)
 
 Now add the action that turns the LED off: double-click the state and press **+**.
 
@@ -319,20 +308,20 @@ Timer component, the **Start** action (*Старт*), the **Interval** (*Инт�
 After choosing the actions you need, press the **Save** (*Сохранить*) and **Close**
 (*Закрыть*) buttons.
 
-![The "Not lit" state with actions](images/led-state-off+actions.png)
+![The "`Off`" state with actions](images/led-state-off+actions.png)
 
-In the same way, create the `Lit` state and add only the command that turns the LED on
+In the same way, create the "`On`" state and add only the command that turns the LED on
 (**Turn on**, *Зажечь*). We do not start the timer again, because in the Cyberiada IDE the
 timer is periodic—it is enough to start it only once, and then it fires every chosen
 interval.
 
-![The "Lit" state](images/led-state-on.png)
+![The "`On`" state](images/led-state-on.png)
 
 #### Step 3. Connecting the states with transitions
 
 Now let's set the rules for switching between the two states—transitions with events.
-Click the `Not lit` state, drag the white plus at the bottom, and pull the arrow to the
-`Lit` state. In the window that appears (**Transition editor**, *Редактор перехода*),
+Click the "`Off`" state, drag the white plus at the bottom, and pull the arrow to the
+"`On`" state. In the window that appears (**Transition editor**, *Редактор перехода*),
 choose the Timer component and the **Timeout** event (*Тайм-аут*); you do NOT need to add
 conditions or actions. Press the Save button.
 
@@ -340,7 +329,7 @@ conditions or actions. Press the Save button.
 
 ![The first timer transition](images/led-transition-1.png)
 
-Add the same transition from the `Lit` state to the `Not lit` state.
+Add the same transition from the "`On`" state to the "`Off`" state.
 
 ![The second timer transition](images/led-transition-2.png)
 
@@ -395,4 +384,4 @@ develop our own programs as state machine diagrams.
 - The module ["From programming to
   cyber-physics"](https://tutor.lektorium.tv/programmirovanie-avtonomnyh-sistem/ot-programmirovaniya-v-igre)
   of the online course "Programming autonomous systems using the game 'Berloga: Apiary
-  Defence'" (in Russian)
+  Defense'" (in Russian)
